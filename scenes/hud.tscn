@@ -1,0 +1,106 @@
+[gd_scene load_steps=7 format=3 uid="uid://m1ihyn58uduq"]
+
+[ext_resource type="Script" uid="uid://do54tdtq5hah3" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="FontFile" uid="uid://scxvwbxnim0l" path="res://assets/dodge_the_creeps_2d_assets/fonts/Xolonium-Regular.ttf" id="2_5ysmq"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_oo0fn"]
+action = &"start_game"
+
+[sub_resource type="Shortcut" id="Shortcut_oo0fn"]
+events = [SubResource("InputEventAction_oo0fn")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_5ysmq"]
+action = &"quit_game"
+
+[sub_resource type="Shortcut" id="Shortcut_6fi6k"]
+events = [SubResource("InputEventAction_5ysmq")]
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("message_label", "score_label", "start_btn", "quit_btn", "restart_btn")]
+script = ExtResource("1_oo0fn")
+message_label = NodePath("Message")
+score_label = NodePath("ScoreTimer")
+start_btn = NodePath("StartBtn")
+quit_btn = NodePath("QuitBtn")
+restart_btn = NodePath("RestartBtn")
+
+[node name="Message" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.0
+offset_top = 219.0
+offset_right = 163.0
+offset_bottom = 277.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreTimer" type="Label" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -679.0
+offset_right = 20.0
+offset_bottom = -621.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartBtn" type="Button" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.5
+offset_top = 341.0
+offset_right = 140.5
+offset_bottom = 407.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 48
+shortcut = SubResource("Shortcut_oo0fn")
+text = "START"
+
+[node name="RestartBtn" type="Button" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.5
+offset_top = 341.0
+offset_right = 140.5
+offset_bottom = 407.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 48
+shortcut = SubResource("Shortcut_oo0fn")
+text = "RESTART"
+
+[node name="QuitBtn" type="Button" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.5
+offset_top = 420.0
+offset_right = 140.5
+offset_bottom = 486.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 48
+shortcut = SubResource("Shortcut_6fi6k")
+text = "QUIT"
+
+[node name="MessageTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
